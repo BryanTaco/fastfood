@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastFood OrderApp</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🍔 FastFood OrderApp</h1>
+            <p>Ordena tu comida favorita</p>
+        </header>
+
+        <!-- Sección de Menú -->
+        <section id="menu-section">
+            <h2>Nuestro Menú</h2>
+            <div id="menu-container" class="menu-grid">
+                <!-- Los items del menú se generarán dinámicamente -->
+            </div>
+        </section>
+
+        <!-- Carrito de Compras -->
+        <section id="cart-section">
+            <h2>Tu Pedido</h2>
+            <div id="cart-items"></div>
+            <div id="cart-total">
+                <strong>Total: $<span id="total-amount">0.00</span></strong>
+            </div>
+            <button id="checkout-btn" class="btn-primary" disabled>Proceder al Checkout</button>
+        </section>
+
+        <!-- Modal de Checkout -->
+        <div id="checkout-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Finalizar Pedido</h2>
+                
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label>Nombre Completo:</label>
+                        <input type="text" id="customer-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Teléfono:</label>
+                        <input type="tel" id="customer-phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo de Servicio:</label>
+                        <select id="service-type" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="delivery">Entrega a Domicilio</option>
+                            <option value="pickup">Recoger en Tienda</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="address-group" style="display: none;">
+                        <label>Dirección de Entrega:</label>
+                        <textarea id="delivery-address" rows="3"></textarea>
+                    </div>
+
+                    <div class="order-summary">
+                        <h3>Resumen del Pedido</h3>
+                        <div id="summary-items"></div>
+                        <div class="summary-total">
+                            Total: $<span id="summary-total">0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-full">Confirmar Pedido</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal de Confirmación -->
+        <div id="confirmation-modal" class="modal">
+            <div class="modal-content">
+                <h2>✅ ¡Pedido Confirmado!</h2>
+                <div id="confirmation-details">
+                    <p><strong>Número de Pedido:</strong> <span id="order-number"></span></p>
+                    <p><strong>Cliente:</strong> <span id="conf-customer-name"></span></p>
+                    <p><strong>Teléfono:</strong> <span id="conf-phone"></span></p>
+                    <p><strong>Tipo de Servicio:</strong> <span id="conf-service-type"></span></p>
+                    <p id="conf-address-line" style="display: none;">
+                        <strong>Dirección:</strong> <span id="conf-address"></span>
+                    </p>
+                    <p><strong>Repartidor Asignado:</strong> <span id="assigned-driver"></span></p>
+                    <p><strong>Total:</strong> $<span id="conf-total"></span></p>
+                </div>
+                <button class="btn-primary btn-full" onclick="location.reload()">Nueva Orden</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
